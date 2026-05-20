@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dharavati Herbs & Ayurveda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f7f3ea;
+      color: #1d3f2f;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1280px;
+      margin: auto;
+    }
+
+    header {
+      background: #f7f3ea;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #1d5b39;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 22px;
+    }
+
+    .logo-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    .logo-text span {
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: #6d746f;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 38px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      font-size: 16px;
+      font-weight: 500;
+      transition: 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #3f7d4c;
+    }
+
+    .shop-btn {
+      background: #1d5b39;
+      color: white;
+      padding: 14px 26px;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .shop-btn:hover {
+      background: #15472c;
+    }
+
+    .hero {
+      padding: 80px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #ece2c8;
+      color: #1d5b39;
+      padding: 12px 24px;
+      border-radius: 50px;
+      margin-bottom: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 92px;
+      line-height: 0.95;
+      margin-bottom: 30px;
+      font-weight: 600;
+    }
+
+    .hero h1 span {
+      color: #5c8b63;
+      font-style: italic;
+    }
+
+    .hero p {
+      font-size: 22px;
+      line-height: 1.8;
+      color: #47534b;
+      margin-bottom: 40px;
+      max-width: 620px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .primary-btn {
+      background: #1d5b39;
+      color: white;
+      padding: 18px 36px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .primary-btn:hover {
+      background: #15472c;
+    }
+
+    .secondary-btn {
+      border: 2px solid #1d5b39;
+      color: #1d5b39;
+      padding: 18px 36px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .secondary-btn:hover {
+      background: #1d5b39;
+      color: white;
+    }
+
+    .hero-image img {
+      border-radius: 32px;
+      height: 720px;
+      object-fit: cover;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 64px;
+      margin-bottom: 16px;
+    }
+
+    .section-title p {
+      font-size: 18px;
+      color: #59655d;
+      max-width: 760px;
+      margin: auto;
+      line-height: 1.7;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 30px;
+    }
+
+    .category-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+      transition: 0.3s ease;
+    }
+
+    .category-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .category-card img {
+      height: 320px;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 28px;
+    }
+
+    .card-content h3 {
+      font-size: 30px;
+      font-family: 'Cormorant Garamond', serif;
+      margin-bottom: 14px;
+    }
+
+    .card-content p {
+      line-height: 1.8;
+      color: #5a655f;
+      margin-bottom: 24px;
+    }
+
+    .card-btn {
+      color: #1d5b39;
+      font-weight: 600;
+    }
+
+    .about-section {
+      background: #efe6d1;
+      border-radius: 40px;
+      padding: 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-section img {
+      border-radius: 28px;
+      height: 520px;
+      object-fit: cover;
+    }
+
+    .about-content h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 68px;
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+
+    .about-content p {
+      line-height: 1.9;
+      color: #4d5751;
+      margin-bottom: 20px;
+      font-size: 17px;
+    }
+
+    .testimonial {
+      background: white;
+      border-radius: 32px;
+      padding: 60px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    .testimonial p {
+      font-size: 28px;
+      line-height: 1.7;
+      font-family: 'Cormorant Garamond', serif;
+      margin-bottom: 30px;
+    }
+
+    .testimonial h4 {
+      font-size: 18px;
+      color: #1d5b39;
+    }
+
+    footer {
+      background: #1d3f2f;
+      color: white;
+      padding: 80px 0 30px;
+      margin-top: 100px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    .footer-column h3 {
+      margin-bottom: 24px;
+      font-size: 22px;
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 14px;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 30px;
+      text-align: center;
+      color: rgba(255,255,255,0.7);
+      font-size: 14px;
+    }
+
+    @media(max-width: 991px) {
+      .hero-grid,
+      .about-section,
+      .category-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 64px;
+      }
+
+      .section-title h2,
+      .about-content h2 {
+        font-size: 48px;
+      }
+
+      .hero-image img,
+      .about-section img {
+        height: auto;
+      }
+
+      .about-section {
+        padding: 40px;
+      }
+    }
+
+    @media(max-width: 600px) {
+      .hero h1 {
+        font-size: 48px;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+
+      .section-title h2,
+      .about-content h2 {
+        font-size: 40px;
+      }
+
+      .testimonial {
+        padding: 40px 24px;
+      }
+
+      .testimonial p {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container navbar">
+    <div class="logo">
+      <div class="logo-circle">🌿</div>
+      <div class="logo-text">
+        <h2>Dharavati</h2>
+        <span>Herbs & Ayurveda</span>
+      </div>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Hair Care</a></li>
+        <li><a href="#">Skin Care</a></li>
+        <li><a href="#">Herbal Supplements</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <a href="#" class="shop-btn">Shop Now</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+
+    <div class="hero-content">
+      <div class="tag">🌿 10+ YEARS OF PURE AYURVEDA</div>
+
+      <h1>
+        Ancient herbs.<br>
+        <span>Modern care.</span>
+      </h1>
+
+      <p>
+        Discover authentic Ayurvedic wellness crafted with nature’s finest herbs. Dharavati Herbs blends traditional healing wisdom with modern skincare and wellness needs.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#" class="primary-btn">Explore Products</a>
+        <a href="#" class="secondary-btn">Our Story</a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?q=80&w=1600&auto=format&fit=crop" alt="Ayurvedic Herbs">
+    </div>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Our Herbal Categories</h2>
+      <p>
+        Carefully formulated Ayurvedic products for healthier skin, stronger hair, and holistic wellness.
+      </p>
+    </div>
+
+    <div class="category-grid">
+
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1200&auto=format&fit=crop" alt="Skin Care">
+        <div class="card-content">
+          <h3>Skin Care</h3>
+          <p>
+            Nourish your skin naturally with Ayurvedic face oils, creams, and herbal treatments.
+          </p>
+          <a href="#" class="card-btn">View Collection →</a>
+        </div>
+      </div>
+
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?q=80&w=1200&auto=format&fit=crop" alt="Hair Care">
+        <div class="card-content">
+          <h3>Hair Care</h3>
+          <p>
+            Traditional herbal oils and hair solutions crafted to strengthen roots and nourish scalp health.
+          </p>
+          <a href="#" class="card-btn">Explore Products →</a>
+        </div>
+      </div>
+
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=1200&auto=format&fit=crop" alt="Herbal Supplements">
+        <div class="card-content">
+          <h3>Herbal Supplements</h3>
+          <p>
+            Support immunity, digestion, and wellness with premium Ayurvedic herbal supplements.
+          </p>
+          <a href="#" class="card-btn">Discover More →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container about-section">
+
+    <div>
+      <img src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71?q=80&w=1200&auto=format&fit=crop" alt="Ayurvedic About">
+    </div>
+
+    <div class="about-content">
+      <h2>Rooted In Ayurveda</h2>
+
+      <p>
+        Dharavati Herbs believes in the healing power of nature. Our Ayurvedic formulations are inspired by centuries-old herbal traditions blended with modern wellness science.
+      </p>
+
+      <p>
+        We carefully source natural herbs and ingredients to create effective products for skin care, hair care, and holistic health.
+      </p>
+
+      <a href="#" class="primary-btn">Learn More</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>What Our Customers Say</h2>
+      <p>
+        Trusted by customers who believe in natural Ayurvedic healing.
+      </p>
+    </div>
+
+    <div class="testimonial">
+      <p>
+        “The herbal skincare range from Dharavati Herbs transformed my skin naturally. The products feel authentic, gentle, and incredibly effective.”
+      </p>
+
+      <h4>— Priya Sharma</h4>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div class="footer-column">
+        <h3>Dharavati Herbs</h3>
+        <p>
+          Ancient Ayurvedic wisdom for modern wellness and natural living.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul>
+          <li>Home</li>
+          <li>About Us</li>
+          <li>Contact</li>
+          <li>Shop</li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Categories</h3>
+        <ul>
+          <li>Skin Care</li>
+          <li>Hair Care</li>
+          <li>Herbal Supplements</li>
+          <li>Ayurvedic Oils</li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Contact</h3>
+        <ul>
+          <li>Email: info@dharavatiherbs.com</li>
+          <li>Phone: +91 98765 43210</li>
+          <li>India</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 Dharavati Herbs. All Rights Reserved.
+    </div>
+
+  </div>
+</footer>
+
+</body>
+</html>
